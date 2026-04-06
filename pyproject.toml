@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "meeting-transcriber"
@@ -23,6 +23,16 @@ dependencies = [
 [project.scripts]
 meeting-transcriber = "meeting_transcriber.watcher:main"
 meeting-identify = "meeting_transcriber.identify:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.14",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
 
 [tool.setuptools.packages.find]
 where = ["."]

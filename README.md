@@ -175,6 +175,60 @@ For a source file `/mnt/c/Meetings/standup-2026-04-06.mp3` the tool writes:
 
 ---
 
+## Running the tests
+
+The test suite covers `config`, `profiles`, `output`, `identify` (pure
+functions), `transcribe` (ffmpeg layer), and `watcher` (event filtering and
+settle logic). It requires no ML models and runs in under a second.
+
+### 1. Install dev dependencies
+
+```bash
+# Inside the project's virtual environment (created by setup.sh):
+source ~/.meeting-transcriber/venv/bin/activate
+pip install -e ".[dev]"
+```
+
+If you have not run `setup.sh` yet and just want to run tests in a standalone
+environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dev]"
+```
+
+### 2. Run the tests
+
+```bash
+# All tests, verbose output:
+pytest tests/ -v
+
+# A single module:
+pytest tests/test_output.py -v
+
+# Stop on first failure:
+pytest tests/ -x
+
+# Show a coverage summary (requires pytest-cov):
+pip install pytest-cov
+pytest tests/ --cov=meeting_transcriber --cov-report=term-missing
+```
+
+### What is tested
+
+| File | What is covered |
+|---|---|
+| `tests/test_config.py` | `load()`, `save()`, `profiles_dir()` — valid config, missing file, missing keys, round-trips, directory creation |
+| `tests/test_profiles.py` | `load_all()`, `save()`, `update_embedding()` — serialisation, filename sanitisation, running-mean math, immutability |
+| `tests/test_output.py` | `_seconds_to_srt_timestamp()`, `_write_txt/srt/json()`, `write_outputs()` — format correctness, edge cases, embedding stripping |
+| `tests/test_identify.py` | `_cosine_similarity()`, `_find_sample_quote()` — identical/orthogonal/zero vectors, fallback behaviour |
+| `tests/test_transcribe.py` | `_convert_to_wav()` — correct ffmpeg arguments, error propagation (subprocess mocked) |
+| `tests/test_watcher.py` | `_wait_for_settle()`, `MP3Handler.on_created()` — settle counter, guards for dirs/non-mp3/duplicates/in-progress (os + threading mocked) |
+
+---
+
 ## Troubleshooting
 
 **Daemon does not detect new files**
