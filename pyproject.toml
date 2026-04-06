@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "meeting-transcriber"
+version = "0.1.0"
+description = "Auto-transcribe MP3 meeting recordings with speaker diarization in WSL2"
+requires-python = ">=3.10"
+dependencies = [
+    # NOTE: torch is intentionally NOT listed here.
+    # Install it manually first with the CPU wheel to avoid multi-GB CUDA downloads:
+    #   pip install torch --index-url https://download.pytorch.org/whl/cpu
+    # setup.sh handles this correctly.
+    "whisperx",
+    "pyannote.audio>=3.1",
+    "watchdog>=4.0",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "rich>=13.0",
+]
+
+[project.scripts]
+meeting-transcriber = "meeting_transcriber.watcher:main"
+meeting-identify = "meeting_transcriber.identify:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["meeting_transcriber*"]

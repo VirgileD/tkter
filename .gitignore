@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+wheels/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Distribution / packaging
+MANIFEST
+pip-wheel-metadata/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# mypy / pyright / ruff
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Runtime data (created at install time, machine-specific)
+~/.meeting-transcriber/
+
+# Secrets — never commit these
+config.json
+*.pid
+*.log
+
+# Hugging Face model cache (downloaded at runtime, can be GBs)
+.cache/
+
+# Temp wav files that may be left behind on crash
+*.wav
+
+# OS
+Thumbs.db
